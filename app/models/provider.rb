@@ -1,0 +1,7 @@
+class Provider < ApplicationRecord
+  validates :name, presence: true
+  validates_length_of :name, minimum: 3
+
+  validates :api_token, presence: true
+  encrypts :api_token
+end
