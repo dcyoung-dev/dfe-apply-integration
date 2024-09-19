@@ -47,3 +47,4 @@
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+/config/credentials/development.key
