@@ -1,11 +1,10 @@
 {
   "packageManager": "yarn@4.5.0",
   "devDependencies": {
-    "esbuild": "^0.23.1"
-  },
-  "scripts": {
-    "build": "esbuild app/javascript/*.* --bundle --sourcemap --format=esm --outdir=app/assets/builds --public-path=/assets",
-    "build:css": "tailwindcss -i ./app/assets/stylesheets/application.tailwind.css -o ./app/assets/builds/application.css --minify"
+    "esbuild": "^0.23.1",
+    "standard": "^17.1.2",
+    "stylelint": "^16.9.0",
+    "stylelint-config-recommended": "^14.0.1"
   },
   "dependencies": {
     "@hotwired/stimulus": "^3.2.2",
@@ -13,5 +12,15 @@
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.12"
+  },
+  "scripts": {
+    "lint": "yarn lint:css && yarn lint:javascript",
+    "lint:fix": "yarn lint:css:fix && yarn lint:javascript:fix",
+    "lint:css": "yarn stylelint 'app/assets/stylesheets/**/*.css'",
+    "lint:css:fix": "yarn stylelint 'app/assets/stylesheets/**/*.css' --fix",
+    "lint:javascript": "yarn standard",
+    "lint:javascript:fix": "yarn standard --fix",
+    "build": "esbuild app/javascript/*.* --bundle --sourcemap --format=esm --outdir=app/assets/builds --public-path=/assets",
+    "build:css": "tailwindcss -i ./app/assets/stylesheets/application.tailwind.css -o ./app/assets/builds/application.css --minify"
   }
 }
