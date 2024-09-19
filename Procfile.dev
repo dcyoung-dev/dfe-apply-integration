@@ -1,4 +1,4 @@
-web: env RUBY_DEBUG_OPEN=true bin/rails server
+web: env RUBY_DEBUG_OPEN=true bin/rails server -p 5000
 worker: bin/jobs
 js: yarn build --watch
 css: yarn build:css --watch
