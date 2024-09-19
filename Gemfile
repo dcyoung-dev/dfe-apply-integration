@@ -52,3 +52,5 @@ group :development do
   gem "web-console"
 end
 
+
+gem "solid_queue", "~> 0.9.0"
