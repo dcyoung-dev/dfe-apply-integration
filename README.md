@@ -1,24 +1,34 @@
-# README
+# Developing with DevContainers
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## Prerequisites
 
-Things you may want to cover:
+- [Docker](https://www.docker.com/)
+- [VSCode](https://code.visualstudio.com/) (optional)
 
-* Ruby version
+## Getting Started
 
-* System dependencies
+1. Clone the repository
+2. Open the repository in VSCode
+3. Follow prompts to open the repository as a [devcontainer](https://code.visualstudio.com/docs/remote/containers)
 
-* Configuration
+# Developing
 
-* Database creation
+## Prerequisites
 
-* Database initialization
+- [Ruby v3.3.5](https://www.ruby-lang.org/en/)
+- [NodeJS v22.9.0](https://nodejs.org/en/)
+- [PostgreSQL v16](https://www.postgresql.org/)
+- [asdf](https://asdf-vm.com/) (optional)
+  - `.tool-versions` file included for asdf
 
-* How to run the test suite
+## Getting Started
 
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+1. Clone the repository
+2. Setup repository
+   ```sh
+   bin/setup
+   ```
+3. Start the development server
+   ```sh
+   bin/dev
+   ```
