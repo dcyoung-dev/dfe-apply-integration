@@ -54,3 +54,5 @@ end
 
 
 gem "solid_queue", "~> 0.9.0"
+
+gem "solid_cache", "~> 1.0"
