@@ -26,8 +26,13 @@ default: &default
 
 
 development:
-  <<: *default
-  database: vendor_integration_development
+  primary:
+    <<: *default
+    database: vendor_integration_development
+  queue:
+    <<: *default
+    database: vendor_integration_development_queue
+    migrations_paths: db/queue_migrate
 
   # The specified database role being used to connect to PostgreSQL.
   # To create additional roles in PostgreSQL see `$ createuser --help`.
@@ -84,7 +89,20 @@ test:
 # for a full overview on how database connection configuration can be specified.
 #
 production:
-  <<: *default
-  database: vendor_integration_production
-  username: vendor_integration
-  password: <%= ENV["VENDOR_INTEGRATION_DATABASE_PASSWORD"] %>
+  primary:
+    <<: *default
+    database: vendor_integration_production
+    username: vendor_integration
+    password: <%= ENV["VENDOR_INTEGRATION_DATABASE_PASSWORD"] %>
+  queue:
+    <<: *default
+    database: svendor_integration_production_queue
+    username: vendor_integration
+    password: <%= ENV["VENDOR_INTEGRATION_DATABASE_PASSWORD"] %>
+    migrations_paths: db/queue_migrate
+  cache:
+    <<: *default
+    database: svendor_integration_production_cache
+    username: vendor_integration
+    password: <%= ENV["VENDOR_INTEGRATION_DATABASE_PASSWORD"] %>
+    migrations_paths: db/cache_migrate
