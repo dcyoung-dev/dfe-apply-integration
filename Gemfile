@@ -53,3 +53,6 @@ end
 gem "solid_queue", "~> 0.9.0"
 
 gem "solid_cache", "~> 1.0"
+
+gem "faraday", "~> 1.10"
+gem "faraday_middleware", "~> 1.2"
