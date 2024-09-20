@@ -6,12 +6,12 @@ module.exports = {
     './app/javascript/**/*.js'
   ],
   plugins: [
-    require("@tailwindcss/typography"),
+    require('@tailwindcss/typography'),
     require('@tailwindcss/container-queries'),
     require('daisyui')
   ],
   daisyui: {
-    themes: ["corporate"],
-    prefix: "daisy-"
+    themes: ['corporate'],
+    prefix: 'daisy-'
   }
 }
