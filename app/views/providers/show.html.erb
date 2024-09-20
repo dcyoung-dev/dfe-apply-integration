@@ -3,9 +3,9 @@
 <%= render @provider %>
 
 <div>
-  <%= link_to "View API response", provider_api_sample_path(@provider) %> |
-  <%= link_to "Edit this provider", edit_provider_path(@provider) %> |
-  <%= link_to "Back to providers", providers_path %>
+  <%= link_to "View API response", provider_api_sample_path(@provider), class: "daisy-link" %> |
+  <%= link_to "Edit this provider", edit_provider_path(@provider), class: "daisy-link" %> |
+  <%= link_to "Back to providers", providers_path, class: "daisy-link" %>
 
-  <%= button_to "Destroy this provider", @provider, method: :delete %>
+  <%= button_to "Destroy this provider", @provider, method: :delete, class: "daisy-btn daisy-btn-outline daisy-btn-warning daisy-btn-sm" %>
 </div>

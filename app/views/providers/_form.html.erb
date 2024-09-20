@@ -11,22 +11,30 @@
     </div>
   <% end %>
 
-  <div>
-    <%= form.label :name %>
-    <%= form.text_field :name %>
+  <div class="daisy-form-control w-full max-w-xs">
+    <div class="daisy-label">
+      <%= form.label :name, class: "daisy-label-text" %>
+    </div>
+    <%= form.text_field :name, class: "daisy-input daisy-input-bordered w-full max-w-xs" %>
   </div>
 
-  <div>
-    <% unless form.object.persisted? %>
-      <%= form.label :api_token %>
-      <%= form.text_field :api_token %>
-    <% else %>
-      <%= form.label :api_token, for: "masked-token" %>
-      <input name="masked-token" type=text value="************" readonly disabled>
-    <% end %>
-  </div>
+  <% if form.object.persisted? %>
+    <div class="daisy-form-control w-full max-w-xs">
+      <div class="daisy-label">
+        <label for="masked-token" class="daisy-label-text">API Token</label>
+      </div>
+      <input id="masked-token" type=text value="************" readonly disabled class="daisy-input daisy-input-bordered w-full max-w-xs">
+    </div>
+  <% else %>
+    <div class="daisy-form-control w-full max-w-xs">
+      <div class="daisy-label">
+        <%= form.label :api_token, class: "daisy-label-text" %>
+      </div>
+      <%= form.text_field :api_token, class: "daisy-input daisy-input-bordered w-full max-w-xs" %>
+    </div>
+  <% end %>
 
   <div>
-    <%= form.submit %>
+    <%= form.submit class: "daisy-btn daisy-btn-primary" %>
   </div>
 <% end %>

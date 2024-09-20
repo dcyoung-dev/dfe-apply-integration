@@ -2,15 +2,15 @@
 
 <% content_for :title, "Providers" %>
 
-<h1>Providers</h1>
+<h1 class="text-3xl">Providers</h1>
 
 <div id="providers">
   <% @providers.each do |provider| %>
     <%= render provider %>
     <p>
-      <%= link_to "Show this provider", provider %>
+      <%= link_to "Show this provider", provider, class: "daisy-link" %>
     </p>
   <% end %>
 </div>
 
-<%= link_to "New provider", new_provider_path %>
+<%= link_to "New provider", new_provider_path, class: "daisy-link daisy-link-primary" %>
