@@ -19,7 +19,19 @@
   },
 
   // Use 'forwardPorts' to make a list of ports inside the container available locally.
-  "forwardPorts": [3000, 5432],
+  "forwardPorts": [5000, 5432, 5050],
+
+  "portsAttributes": {
+    "5000": {
+      "label": "Web App (Rails)"
+    },
+    "5050": {
+      "label": "PGAdmin"
+    },
+    "5432": {
+      "label": "Postgres"
+    }
+  },
 
   // Configure tool-specific properties.
   // "customizations": {},
@@ -30,5 +42,5 @@
 
   // Use 'postCreateCommand' to run commands after the container is created.
   "postCreateCommand": "bin/setup",
-  "postStartCommand": "bin/setup"
+  "postStartCommand": "bin/dev"
 }

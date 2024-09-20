@@ -10,6 +10,8 @@
 1. Clone the repository
 2. Open the repository in VSCode
 3. Follow prompts to open the repository as a [devcontainer](https://code.visualstudio.com/docs/remote/containers)
+4. visit `http://localhost:5000` to view application
+5. visit `http://localhost:5050` to access pgadmin - databse viewer
 
 # Developing
 
@@ -32,3 +34,4 @@
    ```sh
    bin/dev
    ```
+4. visit `http://localhost:5000` to view application
