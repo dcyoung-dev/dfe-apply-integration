@@ -1,6 +1,9 @@
 <h1>DfEApplications#show</h1>
 <ul class="daisy-menu daisy-menu-vertical md:daisy-menu-horizontal bg-base-200 rounded-box md:items-center">
   <li>
+    <%= link_to "Changes", provider_dfe_application_changes_path(provider, dfe_application) %>
+  </li>
+  <li>
     <%= link_to "<- Back to applications", provider_dfe_applications_path(provider) %>
   </li>
 </ul>

@@ -1,7 +1,9 @@
 Rails.application.routes.draw do
   resources :providers do
     resource :api_sample, only: %i[show], shallow: true
-    resources :dfe_applications, only: %i[index show]
+    resources :dfe_applications, only: %i[index show] do
+      resources :changes, only: %i[index], module: :dfe_applications
+    end
   end
 
 
