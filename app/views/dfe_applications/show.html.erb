@@ -10,8 +10,9 @@
 
 <%= render dfe_application, provider: provider %>
 
-<pre>
-  <code class="language-json">
-    <%= dfe_application.data %>
-  </code>
-</pre>
+<dl class="grid gap-3" style="grid-template-columns: max-content 1fr;">
+  <% dfe_application.data.each do |key, value| %>
+    <dt class="font-bold"><%= key %></dt>
+    <dd><%= value %></dd>
+  <% end %>
+</dl>
