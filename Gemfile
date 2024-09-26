@@ -61,3 +61,9 @@ gem "factory_bot_rails", "~> 6.4", groups: [ :development, :test ]
 gem "shoulda-matchers", "~> 6.4", groups: [ :development, :test ]
 gem "vcr", "~> 6.3", groups: [ :development, :test ]
 gem "webmock", "~> 3.23", groups: [ :development, :test ]
+
+gem "audited", "~> 5.7"
+
+gem "hashdiff", "~> 1.1"
+
+gem "pagy", "~> 9.0"

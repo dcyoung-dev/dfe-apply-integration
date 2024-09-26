@@ -1,0 +1,12 @@
+<dl>
+  <dt>
+    <%= link_to provider_dfe_application_path(provider, dfe_application), class: "daisy-link" do %>
+      <%= dfe_application.to_resource.id %>
+      <%= dfe_application.to_resource.candidate.first_name %>
+      <%= dfe_application.to_resource.candidate.last_name %>
+    <% end %>
+  </dt>
+  <dd>
+    <%= dfe_application.to_resource.status %>
+  </dd>
+</dl>

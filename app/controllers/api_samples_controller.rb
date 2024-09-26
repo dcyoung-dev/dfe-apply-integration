@@ -1,7 +1,7 @@
 class APISamplesController < ApplicationController
   before_action :set_provider, only: %i[ show ]
   def show
-    provider = Provider.first
+    provider = @provider
 
     client = client_for(provider)
 

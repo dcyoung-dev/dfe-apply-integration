@@ -2,10 +2,21 @@
 
 <%= render @provider %>
 
-<div>
-  <%= link_to "View API response", provider_api_sample_path(@provider), class: "daisy-link" %> |
-  <%= link_to "Edit this provider", edit_provider_path(@provider), class: "daisy-link" %> |
-  <%= link_to "Back to providers", providers_path, class: "daisy-link" %>
+<ul class="daisy-menu daisy-menu-vertical md:daisy-menu-horizontal bg-base-200 rounded-box md:items-center">
+  <li>
+    <%= link_to "DfE Applications", provider_dfe_applications_path(@provider) %>
+  </li>
+  <li>
+    <%= link_to "View API response", provider_api_sample_path(@provider) %>
+  </li>
+  <li>
+    <%= link_to "Edit this provider", edit_provider_path(@provider) %>
+  </li>
+  <li>
+    <%= link_to "<- Back to providers", providers_path %>
+  </li>
 
-  <%= button_to "Destroy this provider", @provider, method: :delete, class: "daisy-btn daisy-btn-outline daisy-btn-warning daisy-btn-sm" %>
-</div>
+  <li>
+    <%= button_to "Destroy this provider", @provider, method: :delete, class: "daisy-btn daisy-btn-outline daisy-btn-warning daisy-btn-sm" %>
+  </li>
+</ul>
