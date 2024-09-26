@@ -15,4 +15,22 @@ class DfE::Object < ::OpenStruct
       obj
     end
   end
+
+  def to_deep_h
+    openstruct_to_h(self)
+  end
+
+  def openstruct_to_h(object)
+    object.to_h.transform_values do |value|
+      if value.is_a?(OpenStruct)
+        openstruct_to_h(value)
+      else
+        if value.is_a?(Array)
+          value.map { |v| v.is_a?(String) ? v : openstruct_to_h(v) }
+        else
+          value
+        end
+      end
+    end
+  end
 end
