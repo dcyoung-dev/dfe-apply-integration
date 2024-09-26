@@ -7,3 +7,6 @@
 #   command: "SoftDeletedRecord.due.delete_all"
 #   priority: 2
 #   schedule: at 5am every day
+sync_from_apply_api:
+  class: DfE::SyncApplicationsJob
+  schedule: "15 * * * *" # At minute 15 of every hour https://crontab.guru/#15_*_*_*_*
