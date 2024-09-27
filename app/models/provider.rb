@@ -6,4 +6,5 @@ class Provider < ApplicationRecord
   encrypts :api_token
 
   has_many :dfe_applications, dependent: :destroy
+  has_many :admission_applications, dependent: :destroy
 end

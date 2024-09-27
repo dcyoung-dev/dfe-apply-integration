@@ -10,9 +10,19 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2024_09_23_135225) do
+ActiveRecord::Schema[7.2].define(version: 2024_09_27_132743) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "admission_applications", force: :cascade do |t|
+    t.bigint "provider_id", null: false
+    t.string "dfe_application_id"
+    t.string "candidate_name"
+    t.string "status"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["provider_id"], name: "index_admission_applications_on_provider_id"
+  end
 
   create_table "audits", force: :cascade do |t|
     t.integer "auditable_id"
@@ -53,5 +63,6 @@ ActiveRecord::Schema[7.2].define(version: 2024_09_23_135225) do
     t.datetime "updated_at", null: false
   end
 
+  add_foreign_key "admission_applications", "providers"
   add_foreign_key "dfe_applications", "providers"
 end
