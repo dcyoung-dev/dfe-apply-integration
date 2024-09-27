@@ -1,4 +1,4 @@
-class DfE::SyncApplicationsJob < ApplicationJob
+class DfE::SyncAllProvidersApplicationsJob < ApplicationJob
   queue_as :default
 
   def perform
@@ -12,6 +12,8 @@ class DfE::SyncApplicationsJob < ApplicationJob
 
         dfe_application = provider.dfe_applications.find_or_initialize_by(dfe_application_id: dfe_application_id)
         dfe_application.update(data: api_application.to_deep_h)
+
+        SyncDfEApplicationToAdmissionApplicationJob.perform_later(dfe_application.id)
       end
     end
   end

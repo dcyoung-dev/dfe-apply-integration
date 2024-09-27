@@ -8,5 +8,5 @@
 #   priority: 2
 #   schedule: at 5am every day
 sync_from_apply_api:
-  class: DfE::SyncApplicationsJob
+  class: DfE::SyncAllProvidersApplicationsJob
   schedule: "0,15,30,45 * * * *" # At minute 0, 15, 30 and 45 of every hour https://crontab.guru/#0,15,30,45_*_*_*_*
