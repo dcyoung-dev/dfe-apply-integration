@@ -35,3 +35,28 @@
    bin/dev
    ```
 4. visit `http://localhost:5000` to view application
+
+# Features
+
+Following the [usage scenarios](https://www.apply-for-teacher-training.service.gov.uk/api-docs/usage-scenarios) detailed on the Apply documentations.
+
+- [ ] A successful application
+  - [x] Provider retrieves the application 
+  - [ ] The provider makes an offer
+  - [ ] Confirm that the conditions are met
+- [ ] When the candidate fails to meet their offer conditions
+- [ ] Rejecting an application 
+  - [ ] Get rejection codes 
+  - [ ] Reject by codes
+- [ ] Not listed
+  - [ ] Confirm enrolment
+  - [ ] Reference is a success
+  - [ ] Reference is a failure
+  - [ ] Defer an offer
+  - [ ] Confirm a deferred offer
+  - [ ] Withdraw an application
+  - [ ] Interviews
+    - [ ] Create an interview
+    - [ ] Update an interview
+    - [ ] Cancel an interview
+  - [ ] Create a Note
