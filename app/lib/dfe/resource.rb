@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class DfE::Resource
+  class Error < StandardError; end
+
   attr_reader :client
 
   def initialize(client)
@@ -56,6 +58,8 @@ class DfE::Resource
       raise Error, "You did not supply valid authentication credentials. #{response.body["error"]}"
     when 403
       raise Error, "You are not allowed to perform that action. #{response.body["error"]}"
+    when 422
+      raise Error, "Your request was well-formed but contained invalid data. #{response.body["errors"]}"
     when 404
       raise Error, "No results were found for your request. #{response.body["error"]}"
     when 500

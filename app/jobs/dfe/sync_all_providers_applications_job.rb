@@ -11,11 +11,9 @@ class DfE::SyncAllProvidersApplicationsJob < ApplicationJob
         dfe_application_id = api_application.id
 
         dfe_application = provider.dfe_applications.find_or_initialize_by(dfe_application_id: dfe_application_id)
-        dfe_application.update(data: api_application.to_deep_h)
 
-        SyncDfEApplicationToAdmissionApplicationJob.perform_later(dfe_application.id)
+        dfe_application.update_from_api(api_application)
       end
     end
   end
-
 end
