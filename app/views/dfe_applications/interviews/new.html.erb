@@ -1,0 +1,9 @@
+<% content_for :title, "New interview" %>
+
+<h1>New interview</h1>
+
+<%= render "form", provider:, dfe_application:, dfe_interview: %>
+
+<div>
+  <%= link_to "Back to interviews", provider_dfe_application_interviews_path(provider, dfe_application), class: "daisy-link" %>
+</div>

@@ -1,0 +1,46 @@
+<%= form_with(model: dfe_interview, url: provider_dfe_application_interviews_path(provider, dfe_application)) do |form|%>
+  <% if form.object.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(form.object.errors.count, "error") %> prohibited this provider from being saved:</h2>
+
+      <ul>
+        <% form.object.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="daisy-form-control w-full max-w-xs">
+    <div class="daisy-label">
+      <%= form.label :provider_code, class: "daisy-label-text" %>
+    </div>
+    <%= form.text_field :provider_code, class: "daisy-input daisy-input-bordered w-full max-w-xs", readonly: true %>
+  </div>
+
+  <div class="daisy-form-control w-full max-w-xs">
+    <div class="daisy-label">
+      <%= form.label :date_and_time, class: "daisy-label-text" %>
+    </div>
+    <%= form.datetime_field :date_and_time, class: "daisy-input daisy-input-bordered w-full max-w-xs", include_seconds: false %>
+  </div>
+
+  <div class="daisy-form-control w-full max-w-xs">
+    <div class="daisy-label">
+      <%= form.label :location, class: "daisy-label-text" %>
+    </div>
+    <%= form.text_area :location, class: "daisy-input daisy-input-bordered w-full max-w-xs" %>
+  </div>
+
+  <div class="daisy-form-control w-full max-w-xs">
+    <div class="daisy-label">
+      <%= form.label :additional_details, class: "daisy-label-text" %>
+    </div>
+    <%= form.text_area :additional_details, class: "daisy-input daisy-input-bordered w-full max-w-xs" %>
+  </div>
+
+  <div>
+    <%= form.submit class: "daisy-btn daisy-btn-primary" %>
+  </div>
+
+<% end %>

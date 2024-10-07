@@ -1,6 +1,9 @@
 <h1>DfEApplications#show</h1>
 <ul class="daisy-menu daisy-menu-vertical md:daisy-menu-horizontal bg-base-200 rounded-box md:items-center">
   <li>
+    <%= link_to "Interviews", provider_dfe_application_interviews_path(provider, dfe_application) %>
+  </li>
+  <li>
     <%= link_to "Changes", provider_dfe_application_changes_path(provider, dfe_application) %>
   </li>
   <li>
@@ -13,6 +16,21 @@
 <dl class="grid gap-3" style="grid-template-columns: max-content 1fr;">
   <% dfe_application.data.each do |key, value| %>
     <dt class="font-bold"><%= key %></dt>
-    <dd><%= value %></dd>
+    <div class="grid gap-4">
+      <% if value.is_a?(Array) %>
+        <% value.each do |item| %>
+          <dl class="grid gap-x-3 gap-y-1" style="grid-template-columns: max-content 1fr;">
+            <% item.each do |item_key, item_value| %>
+              <dt class="font-bold"><%= item_key %></dt>
+              <dd>
+                <%= item_value %>
+              </dd>
+            <% end %>
+          </dl>
+        <% end %>
+      <% else %>
+        <dd><%= value %></dd>
+      <% end %>
+    </div>
   <% end %>
 </dl>
