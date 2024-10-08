@@ -67,3 +67,5 @@ gem "audited", "~> 5.7"
 gem "hashdiff", "~> 1.1"
 
 gem "pagy", "~> 9.0"
+
+gem "ostruct", "~> 0.6.0"
