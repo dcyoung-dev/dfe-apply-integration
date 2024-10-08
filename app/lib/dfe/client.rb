@@ -17,6 +17,10 @@ module DfE
       DfE::InterviewsResource.new(self)
     end
 
+    def test_data
+      DfE::TestDataResource.new(self)
+    end
+
     def initialize(api_token:, version: "v1", adapter: Faraday.default_adapter, stubs: nil)
       @api_token = api_token
       @adapter = adapter
