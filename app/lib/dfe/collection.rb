@@ -26,6 +26,10 @@ class DfE::Collection
   end
 
   def more_pages
-    next_page.present?
+    return unless next_page.present?
+    query = URI.parse(next_page).query || ""
+    params = URI.decode_www_form(query).to_h
+
+    params.fetch("page", nil).present?
   end
 end
