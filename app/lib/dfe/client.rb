@@ -17,6 +17,10 @@ module DfE
       DfE::InterviewsResource.new(self)
     end
 
+    def notes
+      DfE::NotesResource.new(self)
+    end
+
     def test_data
       DfE::TestDataResource.new(self)
     end

@@ -4,7 +4,8 @@ Rails.application.routes.draw do
     resource :api_test_data, only: %i[show create destroy], shallow: true
     resources :dfe_applications, only: %i[index show] do
       resources :changes, only: %i[index], module: :dfe_applications
-      resources :interviews, only: [:index, :new, :create], module: :dfe_applications
+      resources :interviews, only: [ :index, :new, :create ], module: :dfe_applications
+      resources :notes, only: [ :index, :new, :create ], module: :dfe_applications
     end
   end
 

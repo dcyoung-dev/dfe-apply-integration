@@ -1,0 +1,26 @@
+<%= form_with(model: dfe_note, url: provider_dfe_application_notes_path(provider, dfe_application)) do |form|%>
+  <% if form.object.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(form.object.errors.count, "error") %> prohibited this provider from being saved:</h2>
+
+      <ul>
+        <% form.object.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="daisy-form-control w-full max-w-xs">
+    <div class="daisy-label">
+      <%= form.label :message, class: "daisy-label-text" %>
+    </div>
+    <%= form.text_area :message, class: "daisy-input daisy-input-bordered w-full max-w-xs" %>
+  </div>
+
+
+  <div>
+    <%= form.submit class: "daisy-btn daisy-btn-primary" %>
+  </div>
+
+<% end %>

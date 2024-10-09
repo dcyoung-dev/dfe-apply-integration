@@ -56,7 +56,7 @@ Following the [usage scenarios](https://www.apply-for-teacher-training.service.g
   - [ ] Confirm a deferred offer
   - [ ] Withdraw an application
   - [ ] Interviews
-    - [ ] Create an interview
+    - [x] Create an interview
     - [ ] Update an interview
     - [ ] Cancel an interview
-  - [ ] Create a Note
+  - [x] Create a Note
