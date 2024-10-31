@@ -2,18 +2,10 @@ class DfE::SyncAllProvidersApplicationsJob < ApplicationJob
   queue_as :default
 
   def perform
-    Provider.find_each do |provider|
-      client = DfE::Client.for_provider(provider: provider)
-
-      api_applications = client.applications.all
-
-      api_applications.each do |api_application|
-        dfe_application_id = api_application.id
-
-        dfe_application = provider.dfe_applications.find_or_initialize_by(dfe_application_id: dfe_application_id)
-
-        dfe_application.update_from_api(api_application)
-      end
+    jobs = Provider.find_each.map do |provider|
+      DfE::SyncProviderApplicationsJob.new(provider:)
     end
+
+    ActiveJob.perform_all_later(jobs)
   end
 end
