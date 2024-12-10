@@ -44,4 +44,36 @@ class DfE::InterviewsResource < DfE::Resource
 
     DfE::Application.new(response_data)
   end
+
+  def cancel(dfe_application_id:,
+             attribution_full_name:,
+             attribution_email:,
+             attribution_user_id:,
+             meta_timestamp: Time.zone.now.iso8601,
+             dfe_interview_id:,
+             reason:
+  )
+    meta_data = {
+      attribution: {
+        full_name: attribution_full_name,
+        email: attribution_email,
+        user_id: attribution_user_id
+      },
+      timestamp: meta_timestamp
+    }
+
+    cancel_interview_data = {
+      reason:
+    }
+
+    payload = {
+      data: cancel_interview_data,
+      meta: meta_data
+    }
+
+    response = post_request("applications/#{dfe_application_id}/interviews/#{dfe_interview_id}/cancel", body: payload)
+    response_data = response.body.dig("data")
+
+    DfE::Application.new(response_data)
+  end
 end

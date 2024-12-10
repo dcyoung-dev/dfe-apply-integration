@@ -6,13 +6,12 @@ Rails.application.routes.draw do
 
     resources :dfe_applications, only: %i[index show] do
       resources :changes, only: %i[index], module: :dfe_applications
-      resources :interviews, only: [ :index, :new, :create ], module: :dfe_applications
+      resources :interviews, only: [ :index, :new, :create ], module: :dfe_applications do
+        resource :cancel, only: [ :new, :create ], module: :interviews
+      end
       resources :notes, only: [ :index, :new, :create ], module: :dfe_applications
     end
   end
-
-
-
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

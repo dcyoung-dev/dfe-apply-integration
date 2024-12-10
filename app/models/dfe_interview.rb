@@ -33,4 +33,24 @@ class DfEInterview
       additional_details: additional_details,
     }
   end
+
+  def status
+    ActiveSupport::StringInquirer.new(internal_status)
+  end
+
+  private
+
+  def internal_status
+    return "cancelled" if cancelled?
+    return "scheduled" if scheduled?
+    "past"
+  end
+
+  def cancelled?
+    cancelled_at.present?
+  end
+
+  def scheduled?
+    date_and_time > Time.zone.now
+  end
 end
