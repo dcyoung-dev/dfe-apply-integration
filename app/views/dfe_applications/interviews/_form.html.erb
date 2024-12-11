@@ -1,4 +1,5 @@
-<%= form_with(model: dfe_interview, url: provider_dfe_application_interviews_path(provider, dfe_application)) do |form|%>
+<% url = dfe_interview.persisted? ? provider_dfe_application_interview_path(provider, dfe_application, dfe_interview) : provider_dfe_application_interviews_path(provider, dfe_application) %>
+<%= form_with(model: dfe_interview, url: url) do |form|%>
   <% if form.object.errors.any? %>
     <div style="color: red">
       <h2><%= pluralize(form.object.errors.count, "error") %> prohibited this provider from being saved:</h2>

@@ -22,6 +22,7 @@
       </div>
       <div>
         <% unless dfe_interview.status.cancelled? %>
+          <dd><%= link_to "Edit", edit_provider_dfe_application_interview_path(provider, dfe_application, dfe_interview.id) %></dd>
           <dd><%= link_to "Cancel", new_provider_dfe_application_interview_cancel_path(provider, dfe_application, dfe_interview.id) %></dd>
         <% end %>
       </div>

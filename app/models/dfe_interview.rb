@@ -33,9 +33,18 @@ class DfEInterview
       additional_details: additional_details,
     }
   end
+  alias_method :to_api_update_params, :to_api_create_params
 
   def status
     ActiveSupport::StringInquirer.new(internal_status)
+  end
+
+  def persisted?
+    id.present?
+  end
+
+  def polymorphic_path
+    ActionView::Base.new.polymorphic_path([:provider, :dfe_application, self])
   end
 
   private

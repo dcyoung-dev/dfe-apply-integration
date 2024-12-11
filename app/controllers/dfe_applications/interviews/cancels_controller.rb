@@ -19,11 +19,14 @@ class DfEApplications::Interviews::CancelsController < ApplicationController
   def create
     provider = Provider.find(params[:provider_id])
     dfe_application = provider.dfe_applications.find(params[:dfe_application_id])
+    dfe_interview_id = params[:interview_id]
+    dfe_interview = dfe_application.to_resource.interviews.find { |interview| interview.id == dfe_interview_id }
 
     client = DfE::Client.for_provider(provider:)
+
     api_application = client.interviews.cancel(
       dfe_application_id: dfe_application.to_resource.id,
-      dfe_interview_id: params[:interview_id],
+      dfe_interview_id: dfe_interview.id,
 
       attribution_full_name: "Vendor Integration",
       attribution_email: "vendor@integrations.test",
