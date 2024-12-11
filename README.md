@@ -50,13 +50,39 @@ Following the [usage scenarios](https://www.apply-for-teacher-training.service.g
   - [ ] Reject by codes
 - [ ] Not listed
   - [ ] Confirm enrolment
-  - [ ] Reference is a success
-  - [ ] Reference is a failure
   - [ ] Defer an offer
   - [ ] Confirm a deferred offer
-  - [ ] Withdraw an application
+  - [ ] Withdraw an application on behalf of the candidate
   - [ ] Interviews
     - [x] Create an interview
     - [ ] Update an interview
-    - [ ] Cancel an interview
+    - [x] Cancel an interview
   - [x] Create a Note
+
+## API endpoint usage
+
+- [x] GET /applications
+- [ ] GET /applications/{application_id}
+- [x] POST /applications/{application_id}/notes/create
+- [ ] ~~POST /applications/{application_id}/confirm-enrolment~~
+- [ ] ~~POST /applications/{application_id}/reject~~
+- [ ] POST /applications/{application_id}/reject-by-codes
+- [ ] POST /applications/{application_id}/withdraw
+- [x] POST /applications/{application_id}/interviews/create
+- [ ] POST /applications/{application_id}/interviews/{interview_id}/update
+- [x] POST /applications/{application_id}/interviews/{interview_id}/cancel
+- [ ] POST /applications/{application_id}/offer
+- [ ] POST /applications/{application_id}/conditions-not-met
+- [ ] POST /applications/{application_id}/confirm-conditions-met
+- [ ] POST /applications/{application_id}/defer-offer
+- [ ] POST /applications/{application_id}/confirm-deferred-offer
+- [ ] GET /reference-data/a-and-as-level-subjects
+- [ ] GET /reference-data/a-and-as-level-grades
+- [ ] GET /reference-data/gcse-grades
+- [ ] GET /reference-data/gcse-subjects
+- [ ] GET /reference-data/rejection-reason-codes
+- [x] POST /test-data/clear
+- [x] POST /test-data/generate
+- [ ] POST /reference/{reference_id}/success
+- [ ] POST /reference/{reference_id}/failure
+- [ ] ~~POST /test-data/regenerate~~
