@@ -8,7 +8,9 @@ class DfE::TestDataResource < DfE::Resource
       :for_training_courses,
       :for_ratified_courses,
       :for_test_provider_courses,
-      :previous_cycle
+      :previous_cycle,
+      :next_cycle,
+      :incomplete_references
     ]
     payload = params.select { |k, v| k.in?(payload_params) }.compact_blank
     response = post_request("test-data/generate", body: payload)

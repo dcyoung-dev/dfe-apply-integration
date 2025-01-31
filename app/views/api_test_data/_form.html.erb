@@ -1,0 +1,142 @@
+<%# locals: (test_data_form:, provider:) %>
+
+<%= form_with(model: test_data_form, url: provider_api_test_data_path(provider)) do |form| %>
+  <% if form.object.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(form.object.errors.count, "error") %> prohibited this provider from being saved:</h2>
+
+      <ul>
+        <% form.object.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="daisy-form-control w-full max-w-xs">
+    <div class="daisy-label">
+      <%= form.label :count, class: "daisy-label-text" %>
+    </div>
+    <%= form.number_field :count, class: "daisy-input daisy-input-bordered w-full max-w-xs" %>
+  </div>
+
+  <div class="daisy-form-control w-full max-w-xs">
+    <div class="daisy-label">
+      <%= form.label :courses_per_application, class: "daisy-label-text" %>
+    </div>
+    <%= form.number_field :courses_per_application, class: "daisy-input daisy-input-bordered w-full max-w-xs" %>
+  </div>
+
+  <div class="daisy-form-control w-full max-w-xs">
+    <div class="daisy-label">
+      <%= form.label :for_training_courses, class: "daisy-label-text" %>
+    </div>
+
+    <div class="flex gap-4">
+      <%= form.label :for_training_courses, value: true, class: "daisy-label cursor-pointer gap-2" do %>
+        <span class="daisy-label-text">Yes</span>
+        <%= form.radio_button :for_training_courses, true, class: "daisy-radio" %>
+      <% end %>
+
+      <%= form.label :for_training_courses, value: false, class: "daisy-label cursor-pointer gap-2" do %>
+        <span class="daisy-label-text">No</span>
+        <%= form.radio_button :for_training_courses, false, class: "daisy-radio" %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="daisy-form-control w-full max-w-xs">
+    <div class="daisy-label">
+      <%= form.label :for_ratified_courses, class: "daisy-label-text" %>
+    </div>
+
+    <div class="flex gap-4">
+      <%= form.label :for_ratified_courses, value: true, class: "daisy-label cursor-pointer gap-2" do %>
+        <span class="daisy-label-text">Yes</span>
+        <%= form.radio_button :for_ratified_courses, true, class: "daisy-radio" %>
+      <% end %>
+
+      <%= form.label :for_ratified_courses, value: false, class: "daisy-label cursor-pointer gap-2" do %>
+        <span class="daisy-label-text">No</span>
+        <%= form.radio_button :for_ratified_courses, false, class: "daisy-radio" %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="daisy-form-control w-full max-w-xs">
+    <div class="daisy-label">
+      <%= form.label :for_test_provider_courses, class: "daisy-label-text" %>
+    </div>
+
+    <div class="flex gap-4">
+      <%= form.label :for_test_provider_courses, value: true, class: "daisy-label cursor-pointer gap-2" do %>
+        <span class="daisy-label-text">Yes</span>
+        <%= form.radio_button :for_test_provider_courses, true, class: "daisy-radio" %>
+      <% end %>
+
+      <%= form.label :for_test_provider_courses, value: false, class: "daisy-label cursor-pointer gap-2" do %>
+        <span class="daisy-label-text">No</span>
+        <%= form.radio_button :for_test_provider_courses, false, class: "daisy-radio" %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="daisy-form-control w-full max-w-xs">
+    <div class="daisy-label">
+      <%= form.label :previous_cycle, class: "daisy-label-text" %>
+    </div>
+
+    <div class="flex gap-4">
+      <%= form.label :previous_cycle, value: true, class: "daisy-label cursor-pointer gap-2" do %>
+        <span class="daisy-label-text">Yes</span>
+        <%= form.radio_button :previous_cycle, true, class: "daisy-radio" %>
+      <% end %>
+
+      <%= form.label :previous_cycle, value: false, class: "daisy-label cursor-pointer gap-2" do %>
+        <span class="daisy-label-text">No</span>
+        <%= form.radio_button :previous_cycle, false, class: "daisy-radio" %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="daisy-form-control w-full max-w-xs">
+    <div class="daisy-label">
+      <%= form.label :next_cycle, class: "daisy-label-text" %>
+    </div>
+
+    <div class="flex gap-4">
+      <%= form.label :next_cycle, value: true, class: "daisy-label cursor-pointer gap-2" do %>
+        <span class="daisy-label-text">Yes</span>
+        <%= form.radio_button :next_cycle, true, class: "daisy-radio" %>
+      <% end %>
+
+      <%= form.label :next_cycle, value: false, class: "daisy-label cursor-pointer gap-2" do %>
+        <span class="daisy-label-text">No</span>
+        <%= form.radio_button :next_cycle, false, class: "daisy-radio" %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="daisy-form-control w-full max-w-xs">
+    <div class="daisy-label">
+      <%= form.label :incomplete_references, class: "daisy-label-text" %>
+    </div>
+
+    <div class="flex gap-4">
+      <%= form.label :incomplete_references, value: true, class: "daisy-label cursor-pointer gap-2" do %>
+        <span class="daisy-label-text">Yes</span>
+        <%= form.radio_button :incomplete_references, true, class: "daisy-radio" %>
+      <% end %>
+
+      <%= form.label :incomplete_references, value: false, class: "daisy-label cursor-pointer gap-2" do %>
+        <span class="daisy-label-text">No</span>
+        <%= form.radio_button :incomplete_references, false, class: "daisy-radio" %>
+      <% end %>
+    </div>
+  </div>
+
+  <div>
+    <%= form.submit class: "daisy-btn daisy-btn-primary" %>
+  </div>
+
+<% end %>

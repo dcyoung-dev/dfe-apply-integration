@@ -9,6 +9,15 @@ module DfE
       new(api_token: provider.api_token)
     end
 
+    def initialize(api_token:, version: "v1", adapter: Faraday.default_adapter, stubs: nil)
+      @api_token = api_token
+      @adapter = adapter
+      @version = version
+
+      # Test stubs for requests
+      @stubs = stubs
+    end
+
     def applications
       DfE::ApplicationsResource.new(self)
     end
@@ -23,15 +32,6 @@ module DfE
 
     def test_data
       DfE::TestDataResource.new(self)
-    end
-
-    def initialize(api_token:, version: "v1", adapter: Faraday.default_adapter, stubs: nil)
-      @api_token = api_token
-      @adapter = adapter
-      @version = version
-
-      # Test stubs for requests
-      @stubs = stubs
     end
 
     def connection
