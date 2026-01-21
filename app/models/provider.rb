@@ -5,6 +5,6 @@ class Provider < ApplicationRecord
   validates :api_token, presence: true
   encrypts :api_token
 
-  has_many :dfe_applications, dependent: :destroy
-  has_many :admission_applications, dependent: :destroy
+  has_many :dfe_applications, dependent: :delete_all
+  has_many :admission_applications, dependent: :delete_all
 end

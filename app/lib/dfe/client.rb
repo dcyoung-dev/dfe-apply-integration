@@ -2,7 +2,9 @@
 
 module DfE
   class Client
-    BASE_URL = "http://localhost:3000/api"
+    # TODO: Point this URL at the sandbox environment
+    # This is only needed for the API samples
+    BASE_URL = "https://sandbox.apply-for-teacher-training.service.gov.uk/api"
     attr_reader :api_token, :adapter, :version
 
     def self.for_provider(provider:)
