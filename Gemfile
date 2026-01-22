@@ -64,7 +64,7 @@ gem "webmock", "~> 3.23", groups: [ :development, :test ]
 
 gem "audited", "~> 5.7"
 
-gem "hashdiff", "~> 1.1"
+gem "hashdiff", "~> 1.2"
 
 gem "pagy", "~> 9.0"
 
