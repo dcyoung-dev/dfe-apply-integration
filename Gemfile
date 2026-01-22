@@ -57,7 +57,7 @@ gem "faraday", "~> 1.10"
 gem "faraday_middleware", "~> 1.2"
 
 gem "rspec-rails", "~> 7.0", groups: [ :development, :test ]
-gem "factory_bot_rails", "~> 6.4", groups: [ :development, :test ]
+gem "factory_bot_rails", "~> 6.5", groups: [ :development, :test ]
 gem "shoulda-matchers", "~> 6.4", groups: [ :development, :test ]
 gem "vcr", "~> 6.3", groups: [ :development, :test ]
 gem "webmock", "~> 3.23", groups: [ :development, :test ]
